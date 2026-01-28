@@ -1,20 +1,42 @@
-# Effect HTTP Server Example
+# Effect Module Federation (Workspace)
+
+Two-app workspace: a host HTTP API (Effect) and a federated remote handler.
+
+## Layout
+
+- `apps/host` - Effect HTTP server (host)
+- `apps/remote` - Module Federation remote (node target)
 
 ## Getting Started
 
-Make sure to create a `.env` file in the root of the repository based on the `.env.example` file.
+Install dependencies once at the root:
 
-## Module Federation
+```sh
+pnpm install
+```
 
-This repo includes a Module Federation remote under `apps/remote` and a host endpoint at `POST /federated`.
+Create a host env file:
 
-1. `pnpm --dir apps/remote install`
-2. `pnpm --dir apps/remote dev`
-3. `pnpm dev`
+```sh
+cp apps/host/.env.example apps/host/.env
+```
 
-Override the remote manifest entry with `MF_REMOTE_ENTRY` (defaults to `http://localhost:3022/mf-manifest.json`).
+Run both apps:
 
-### Confirm It Works
+```sh
+pnpm dev:all
+```
+
+Or run separately:
+
+```sh
+pnpm dev:remote
+pnpm dev:host
+```
+
+Override the remote manifest entry with `MF_REMOTE_ENTRY` (default: `http://localhost:3022/mf-manifest.json`).
+
+## Confirm It Works
 
 Expected response includes `x-mf-remote: effect-remote` and a JSON body.
 
@@ -41,7 +63,7 @@ Example (trimmed):
 }
 ```
 
-### Why This Approach
+## Why This Approach
 
 - Runtime plugin loading without redeploying the host.
 - Clear isolation: host stays stable, remotes iterate fast.
@@ -50,19 +72,19 @@ Example (trimmed):
 - Works across runtimes (Node, edge, workers) with the same contract.
 - Keeps the API surface typed and explicit in the host.
 
-### Selling Points
+## Selling Points
 
 - Ship experiments as remotes; remove by changing a URL.
 - Reduce blast radius: failure maps to a single remote handler.
 - Enable canary/gradual rollout via manifest routing.
-- Share infra (auth, logging, tracing) in the host, while remotes focus on features.
+- Share infra (auth, logging, tracing) in the host; remotes focus on features.
 
-### More Examples
+## More Examples
 
 Use a different remote at runtime:
 
 ```sh
-MF_REMOTE_ENTRY=https://cdn.example.com/remote/mf-manifest.json pnpm dev
+MF_REMOTE_ENTRY=https://cdn.example.com/remote/mf-manifest.json pnpm dev:host
 ```
 
 Swap endpoints via path-based routing (one remote per domain area):

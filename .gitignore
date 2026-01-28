@@ -5,4 +5,5 @@ dist/
 !.gitkeep
 .env
 *.tsbuildinfo
+.tsbuildinfo/
 .DS_Store

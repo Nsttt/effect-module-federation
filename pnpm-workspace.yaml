@@ -1,5 +1,8 @@
+packages:
+  - "apps/*"
+
 ignoredBuiltDependencies:
-  - '@parcel/watcher'
+  - "@parcel/watcher"
   - esbuild
   - msgpackr-extract
   - protobufjs
